@@ -1,0 +1,451 @@
+/* =========================================================================
+     PROJECT_SCOPE.md — Presentation Stylesheet (v4: centered card + top nav)
+     Modeled after the SPEC.html template the user prefers.
+     ========================================================================= */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ---------- Design tokens ---------- */
+  :root {
+    --c-primary:        #667eea;     /* indigo */
+    --c-secondary:      #764ba2;     /* violet */
+    --c-dark:           #2c3e50;     /* slate-dark for nav / code */
+    --c-dark-2:         #34495e;
+    --c-text:           #333333;
+    --c-text-mute:      #555555;
+    --c-page-bg:        #f5f7fa;
+    --c-row-stripe:     #f9f9f9;
+    --c-border:         #dddddd;
+    --c-border-soft:    #eeeeee;
+    --c-info-bg:        #d1ecf1;
+    --c-info-border:    #17a2b8;
+    --c-warn-bg:        #f8d7da;
+    --c-warn-border:    #dc3545;
+    --c-phase-bg:       #f8f9fa;
+    --c-code-inline-bg: #f4f4f4;
+    --c-code-block-bg:  #2c3e50;
+    --c-code-block-fg:  #ecf0f1;
+
+    --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --font-mono: "Cascadia Mono", "JetBrains Mono", "Courier New", Consolas, monospace;
+
+    --radius: 8px;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --container-max: 1200px;
+  }
+
+  /* ---------- Page chrome ---------- */
+  html {
+    background: var(--c-page-bg);
+    padding: 20px 0;
+  }
+
+  body {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    background: white;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    /* NOTE: deliberately NOT using `overflow: hidden` here — it would block page scroll.
+       Instead, rounded corners are applied to the first/last child elements directly. */
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-text);
+    counter-reset: section;
+  }
+
+  /* ---------- Hero / title block ---------- */
+  header#title-block-header {
+    background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-secondary) 100%);
+    color: white;
+    padding: 56px 40px 52px 40px;
+    text-align: center;
+    border-radius: var(--radius) var(--radius) 0 0;  /* round top corners so they align with body's border-radius */
+  }
+
+  header#title-block-header h1.title,
+  header#title-block-header h1 {
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    color: white;
+  }
+
+  header#title-block-header h1::before {
+    content: "PROJECT SCOPE · LIVING DOCUMENT";
+    display: block;
+    font-size: 0.42em;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    margin-bottom: 16px;
+    opacity: 0.88;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Horizontal sticky nav (pandoc TOC repurposed) ---------- */
+  nav#TOC {
+    background: var(--c-dark);
+    padding: 14px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* Pandoc nests h2-level entries INSIDE the doc's top-level h1 entry in the TOC.
+     We hide the top-level (doc title) and promote the nested <ul> to be the horizontal bar. */
+  nav#TOC > ul,
+  nav#TOC > ul > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide the redundant doc-title link */
+  nav#TOC > ul > li > a { display: none; }
+
+  /* The nested <ul> contains the actual section links — render it as the horizontal flex bar */
+  nav#TOC > ul > li > ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  nav#TOC > ul > li > ul > li {
+    list-style: none;
+    margin: 0;
+  }
+
+  nav#TOC > ul > li > ul > li > a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background 0.18s;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+
+  nav#TOC > ul > li > ul > li > a:hover {
+    background: var(--c-dark-2);
+  }
+
+  /* Hide any further-nested levels (h3+) — too deep for horizontal bar */
+  nav#TOC > ul > li > ul > li > ul { display: none; }
+
+  /* ---------- Main content area ---------- */
+  /* Pandoc puts headings, paragraphs, tables, etc. directly as body children.
+     We wrap them visually via padding on the body. */
+  body > h1,
+  body > h2,
+  body > h3,
+  body > h4,
+  body > h5,
+  body > h6,
+  body > p,
+  body > ul,
+  body > ol,
+  body > pre,
+  body > div.sourceCode,
+  body > table,
+  body > blockquote,
+  body > hr {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+
+  body > h1:first-of-type,
+  body > h2:first-of-type,
+  body > p:first-of-type {
+    margin-top: 32px;
+  }
+
+  body > hr {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border: 0;
+    height: 1px;
+    background: var(--c-border-soft);
+  }
+
+  body::after {
+    content: "Image Forgery Detection — Project Scope · Living document";
+    display: block;
+    background: var(--c-dark);
+    color: white;
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 13px;
+    margin-top: 56px;
+    border-radius: 0 0 var(--radius) var(--radius);  /* round bottom corners to match body */
+  }
+
+  /* ---------- Hide the redundant body-h1 that duplicates the hero ---------- */
+  body > h1:first-of-type {
+    display: none;
+  }
+
+  /* ---------- Headings ---------- */
+  body > h2 {
+    counter-increment: section;
+    color: var(--c-primary);
+    font-size: 1.9em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 48px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--c-primary);
+    line-height: 1.2;
+  }
+
+  body > h3 {
+    color: var(--c-secondary);
+    font-size: 1.35em;
+    font-weight: 700;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  body > h4 {
+    color: var(--c-dark-2);
+    font-size: 1.08em;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+
+  body > h5 {
+    color: var(--c-dark-2);
+    font-size: 0.95em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  /* ---------- Paragraphs, lists, links ---------- */
+  body > p {
+    margin-bottom: 14px;
+    color: var(--c-text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  body > p strong { color: var(--c-dark); font-weight: 700; }
+  em { font-style: italic; }
+
+  body > ul, body > ol {
+    margin-bottom: 16px;
+    padding-left: 70px;   /* 40 (body indent) + 30 (list indent) */
+  }
+  body > ul li, body > ol li {
+    margin-bottom: 6px;
+    color: var(--c-text);
+  }
+  ul ul, ol ol, ul ol, ol ul {
+    margin: 6px 0;
+    padding-left: 26px;
+  }
+
+  a {
+    color: var(--c-primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  a:hover {
+    color: var(--c-secondary);
+    border-bottom-color: var(--c-secondary);
+  }
+
+  /* ---------- Tables ---------- */
+  body table {
+    width: calc(100% - 80px);
+    margin: 18px 40px 22px 40px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  body table thead {
+    background: var(--c-primary);
+  }
+
+  body table thead th {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: white;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+  }
+
+  body table tbody td {
+    padding: 10px 14px;
+    border: 1px solid var(--c-border);
+    vertical-align: top;
+    color: var(--c-text);
+    line-height: 1.55;
+  }
+
+  body table tbody tr:nth-child(even) { background: var(--c-row-stripe); }
+  body table tbody tr:hover { background: #eef0fb; }
+
+  body table tbody td strong { color: var(--c-dark); }
+  body table tbody td code { font-size: 13px; padding: 1px 5px; }
+
+  /* Inline tables stay clean */
+  td table, blockquote table { margin: 6px 0; box-shadow: none; }
+
+  /* ---------- Code ---------- */
+  code, kbd, samp {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--c-code-inline-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #c0392b;
+  }
+
+  pre {
+    background: var(--c-code-block-bg);
+    color: var(--c-code-block-fg);
+    padding: 18px 22px;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 14px 40px 18px 40px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  div.sourceCode {
+    margin: 14px 40px 18px 40px;
+  }
+  div.sourceCode pre {
+    margin: 0;
+  }
+
+  /* Pandoc skylighting tokens (soft on dark slab) */
+  pre .kw { color: #c4b5fd; font-weight: 600; }
+  pre .st { color: #86efac; }
+  pre .co { color: #94a3b8; font-style: italic; }
+  pre .dv, pre .fl { color: #fcd34d; }
+  pre .fu { color: #93c5fd; }
+  pre .op { color: #cbd5e1; }
+  pre .va, pre .at { color: #fda4af; }
+
+  /* ---------- Blockquotes (callout-style) ---------- */
+  body > blockquote {
+    margin: 18px 40px;
+    padding: 14px 18px;
+    background: var(--c-info-bg);
+    border-left: 4px solid var(--c-info-border);
+    border-radius: 4px;
+    color: var(--c-text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  body > blockquote p { margin-bottom: 6px; }
+  body > blockquote p:last-child { margin-bottom: 0; }
+  body > blockquote strong { color: var(--c-dark); font-weight: 700; }
+
+  /* First blockquote = the doc's subtitle/metadata strip — give it a unique look */
+  body > blockquote:first-of-type {
+    background: #fef9ec;
+    border-left-color: #f4c95d;
+    margin-top: 32px;
+  }
+
+  /* Last blockquote = the amendment-protocol footer — give it a distinct look */
+  body > blockquote:last-of-type {
+    background: #ede9fe;
+    border-left-color: var(--c-secondary);
+    margin-top: 36px;
+    margin-bottom: 24px;
+    font-size: 14.5px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 768px) {
+    html { padding: 0; }
+    body {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    header#title-block-header { padding: 36px 24px 32px 24px; }
+    header#title-block-header h1 { font-size: 1.7em; }
+    nav#TOC { padding: 10px 16px; }
+    nav#TOC > ul > li > a { padding: 6px 10px; font-size: 12.5px; }
+
+    body > h1, body > h2, body > h3, body > h4,
+    body > p, body > ul, body > ol, body > blockquote, body > hr {
+      margin-left: 22px;
+      margin-right: 22px;
+    }
+    body > ul, body > ol { padding-left: 48px; }
+    body > h2 { font-size: 1.5em; }
+    body > h3 { font-size: 1.2em; }
+
+    body table {
+      width: calc(100% - 44px);
+      margin: 14px 22px 18px 22px;
+      font-size: 13px;
+    }
+    body table thead th, body table tbody td { padding: 8px 10px; }
+
+    pre, div.sourceCode { margin: 12px 22px 16px 22px; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    html { background: white; padding: 0; }
+    body { box-shadow: none; max-width: 100%; border-radius: 0; }
+    nav#TOC { display: none; }
+    header#title-block-header {
+      background: var(--c-primary) !important;
+      color: white !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      page-break-after: avoid;
+    }
+    body table thead {
+      background: var(--c-primary) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    pre {
+      background: var(--c-code-block-bg) !important;
+      color: var(--c-code-block-fg) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h1, h2, h3 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+    a { color: var(--c-primary); border-bottom: none; }
+    body::after { display: none; }
+  }

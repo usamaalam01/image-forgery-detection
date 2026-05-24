@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Image Forgery Detection — Project Scope</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #c4a000; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #000000; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #000000; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #000000; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <style>
+  /* =========================================================================
+       PROJECT_SCOPE.md — Presentation Stylesheet (v4: centered card + top nav)
+       Modeled after the SPEC.html template the user prefers.
+       ========================================================================= */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ---------- Design tokens ---------- */
+    :root {
+      --c-primary:        #667eea;     /* indigo */
+      --c-secondary:      #764ba2;     /* violet */
+      --c-dark:           #2c3e50;     /* slate-dark for nav / code */
+      --c-dark-2:         #34495e;
+      --c-text:           #333333;
+      --c-text-mute:      #555555;
+      --c-page-bg:        #f5f7fa;
+      --c-row-stripe:     #f9f9f9;
+      --c-border:         #dddddd;
+      --c-border-soft:    #eeeeee;
+      --c-info-bg:        #d1ecf1;
+      --c-info-border:    #17a2b8;
+      --c-warn-bg:        #f8d7da;
+      --c-warn-border:    #dc3545;
+      --c-phase-bg:       #f8f9fa;
+      --c-code-inline-bg: #f4f4f4;
+      --c-code-block-bg:  #2c3e50;
+      --c-code-block-fg:  #ecf0f1;
+
+      --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      --font-mono: "Cascadia Mono", "JetBrains Mono", "Courier New", Consolas, monospace;
+
+      --radius: 8px;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --container-max: 1200px;
+    }
+
+    /* ---------- Page chrome ---------- */
+    html {
+      background: var(--c-page-bg);
+      padding: 20px 0;
+    }
+
+    body {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      background: white;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      /* NOTE: deliberately NOT using `overflow: hidden` here — it would block page scroll.
+         Instead, rounded corners are applied to the first/last child elements directly. */
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--c-text);
+      counter-reset: section;
+    }
+
+    /* ---------- Hero / title block ---------- */
+    header#title-block-header {
+      background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-secondary) 100%);
+      color: white;
+      padding: 56px 40px 52px 40px;
+      text-align: center;
+      border-radius: var(--radius) var(--radius) 0 0;  /* round top corners so they align with body's border-radius */
+    }
+
+    header#title-block-header h1.title,
+    header#title-block-header h1 {
+      font-size: 2.4em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: white;
+    }
+
+    header#title-block-header h1::before {
+      content: "PROJECT SCOPE · LIVING DOCUMENT";
+      display: block;
+      font-size: 0.42em;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      margin-bottom: 16px;
+      opacity: 0.88;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Horizontal sticky nav (pandoc TOC repurposed) ---------- */
+    nav#TOC {
+      background: var(--c-dark);
+      padding: 14px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Pandoc nests h2-level entries INSIDE the doc's top-level h1 entry in the TOC.
+       We hide the top-level (doc title) and promote the nested <ul> to be the horizontal bar. */
+    nav#TOC > ul,
+    nav#TOC > ul > li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Hide the redundant doc-title link */
+    nav#TOC > ul > li > a { display: none; }
+
+    /* The nested <ul> contains the actual section links — render it as the horizontal flex bar */
+    nav#TOC > ul > li > ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav#TOC > ul > li > ul > li {
+      list-style: none;
+      margin: 0;
+    }
+
+    nav#TOC > ul > li > ul > li > a {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background 0.18s;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    nav#TOC > ul > li > ul > li > a:hover {
+      background: var(--c-dark-2);
+    }
+
+    /* Hide any further-nested levels (h3+) — too deep for horizontal bar */
+    nav#TOC > ul > li > ul > li > ul { display: none; }
+
+    /* ---------- Main content area ---------- */
+    /* Pandoc puts headings, paragraphs, tables, etc. directly as body children.
+       We wrap them visually via padding on the body. */
+    body > h1,
+    body > h2,
+    body > h3,
+    body > h4,
+    body > h5,
+    body > h6,
+    body > p,
+    body > ul,
+    body > ol,
+    body > pre,
+    body > div.sourceCode,
+    body > table,
+    body > blockquote,
+    body > hr {
+      margin-left: 40px;
+      margin-right: 40px;
+    }
+
+    body > h1:first-of-type,
+    body > h2:first-of-type,
+    body > p:first-of-type {
+      margin-top: 32px;
+    }
+
+    body > hr {
+      margin-top: 40px;
+      margin-bottom: 40px;
+      border: 0;
+      height: 1px;
+      background: var(--c-border-soft);
+    }
+
+    body::after {
+      content: "Image Forgery Detection — Project Scope · Living document";
+      display: block;
+      background: var(--c-dark);
+      color: white;
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 13px;
+      margin-top: 56px;
+      border-radius: 0 0 var(--radius) var(--radius);  /* round bottom corners to match body */
+    }
+
+    /* ---------- Hide the redundant body-h1 that duplicates the hero ---------- */
+    body > h1:first-of-type {
+      display: none;
+    }
+
+    /* ---------- Headings ---------- */
+    body > h2 {
+      counter-increment: section;
+      color: var(--c-primary);
+      font-size: 1.9em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-top: 48px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--c-primary);
+      line-height: 1.2;
+    }
+
+    body > h3 {
+      color: var(--c-secondary);
+      font-size: 1.35em;
+      font-weight: 700;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    body > h4 {
+      color: var(--c-dark-2);
+      font-size: 1.08em;
+      font-weight: 700;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    body > h5 {
+      color: var(--c-dark-2);
+      font-size: 0.95em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* ---------- Paragraphs, lists, links ---------- */
+    body > p {
+      margin-bottom: 14px;
+      color: var(--c-text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    body > p strong { color: var(--c-dark); font-weight: 700; }
+    em { font-style: italic; }
+
+    body > ul, body > ol {
+      margin-bottom: 16px;
+      padding-left: 70px;   /* 40 (body indent) + 30 (list indent) */
+    }
+    body > ul li, body > ol li {
+      margin-bottom: 6px;
+      color: var(--c-text);
+    }
+    ul ul, ol ol, ul ol, ol ul {
+      margin: 6px 0;
+      padding-left: 26px;
+    }
+
+    a {
+      color: var(--c-primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    a:hover {
+      color: var(--c-secondary);
+      border-bottom-color: var(--c-secondary);
+    }
+
+    /* ---------- Tables ---------- */
+    body table {
+      width: calc(100% - 80px);
+      margin: 18px 40px 22px 40px;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    body table thead {
+      background: var(--c-primary);
+    }
+
+    body table thead th {
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 600;
+      color: white;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+    }
+
+    body table tbody td {
+      padding: 10px 14px;
+      border: 1px solid var(--c-border);
+      vertical-align: top;
+      color: var(--c-text);
+      line-height: 1.55;
+    }
+
+    body table tbody tr:nth-child(even) { background: var(--c-row-stripe); }
+    body table tbody tr:hover { background: #eef0fb; }
+
+    body table tbody td strong { color: var(--c-dark); }
+    body table tbody td code { font-size: 13px; padding: 1px 5px; }
+
+    /* Inline tables stay clean */
+    td table, blockquote table { margin: 6px 0; box-shadow: none; }
+
+    /* ---------- Code ---------- */
+    code, kbd, samp {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--c-code-inline-bg);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #c0392b;
+    }
+
+    pre {
+      background: var(--c-code-block-bg);
+      color: var(--c-code-block-fg);
+      padding: 18px 22px;
+      border-radius: 5px;
+      overflow-x: auto;
+      margin: 14px 40px 18px 40px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    div.sourceCode {
+      margin: 14px 40px 18px 40px;
+    }
+    div.sourceCode pre {
+      margin: 0;
+    }
+
+    /* Pandoc skylighting tokens (soft on dark slab) */
+    pre .kw { color: #c4b5fd; font-weight: 600; }
+    pre .st { color: #86efac; }
+    pre .co { color: #94a3b8; font-style: italic; }
+    pre .dv, pre .fl { color: #fcd34d; }
+    pre .fu { color: #93c5fd; }
+    pre .op { color: #cbd5e1; }
+    pre .va, pre .at { color: #fda4af; }
+
+    /* ---------- Blockquotes (callout-style) ---------- */
+    body > blockquote {
+      margin: 18px 40px;
+      padding: 14px 18px;
+      background: var(--c-info-bg);
+      border-left: 4px solid var(--c-info-border);
+      border-radius: 4px;
+      color: var(--c-text);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    body > blockquote p { margin-bottom: 6px; }
+    body > blockquote p:last-child { margin-bottom: 0; }
+    body > blockquote strong { color: var(--c-dark); font-weight: 700; }
+
+    /* First blockquote = the doc's subtitle/metadata strip — give it a unique look */
+    body > blockquote:first-of-type {
+      background: #fef9ec;
+      border-left-color: #f4c95d;
+      margin-top: 32px;
+    }
+
+    /* Last blockquote = the amendment-protocol footer — give it a distinct look */
+    body > blockquote:last-of-type {
+      background: #ede9fe;
+      border-left-color: var(--c-secondary);
+      margin-top: 36px;
+      margin-bottom: 24px;
+      font-size: 14.5px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      html { padding: 0; }
+      body {
+        border-radius: 0;
+        box-shadow: none;
+      }
+      header#title-block-header { padding: 36px 24px 32px 24px; }
+      header#title-block-header h1 { font-size: 1.7em; }
+      nav#TOC { padding: 10px 16px; }
+      nav#TOC > ul > li > a { padding: 6px 10px; font-size: 12.5px; }
+
+      body > h1, body > h2, body > h3, body > h4,
+      body > p, body > ul, body > ol, body > blockquote, body > hr {
+        margin-left: 22px;
+        margin-right: 22px;
+      }
+      body > ul, body > ol { padding-left: 48px; }
+      body > h2 { font-size: 1.5em; }
+      body > h3 { font-size: 1.2em; }
+
+      body table {
+        width: calc(100% - 44px);
+        margin: 14px 22px 18px 22px;
+        font-size: 13px;
+      }
+      body table thead th, body table tbody td { padding: 8px 10px; }
+
+      pre, div.sourceCode { margin: 12px 22px 16px 22px; }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      html { background: white; padding: 0; }
+      body { box-shadow: none; max-width: 100%; border-radius: 0; }
+      nav#TOC { display: none; }
+      header#title-block-header {
+        background: var(--c-primary) !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-after: avoid;
+      }
+      body table thead {
+        background: var(--c-primary) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      pre {
+        background: var(--c-code-block-bg) !important;
+        color: var(--c-code-block-fg) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h1, h2, h3 { page-break-after: avoid; }
+      table, pre, blockquote { page-break-inside: avoid; }
+      a { color: var(--c-primary); border-bottom: none; }
+      body::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Image Forgery Detection — Project Scope</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#project_scope.md-image-forgery-detection-cnn-noise-fingerprint">PROJECT_SCOPE.md — Image Forgery Detection (CNN + Noise Fingerprint)</a>
+<ul>
+<li><a href="#intent">1. Intent</a></li>
+<li><a href="#success-criteria">2. Success Criteria</a></li>
+<li><a href="#constraints">3. Constraints</a></li>
+<li><a href="#non-goals-explicit">4. Non-Goals (explicit)</a></li>
+<li><a href="#technical-specification">5. Technical Specification</a></li>
+<li><a href="#deliverables-artefacts">6. Deliverables &amp; Artefacts</a></li>
+<li><a href="#risks-mitigations">7. Risks &amp; Mitigations</a></li>
+<li><a href="#phase-plan">8. Phase Plan</a></li>
+<li><a href="#decision-log">9. Decision Log</a></li>
+<li><a href="#ethics-responsible-use">10. Ethics &amp; Responsible Use</a></li>
+<li><a href="#data-governance">11. Data Governance</a></li>
+<li><a href="#experiment-tracking-naming">12. Experiment Tracking &amp; Naming</a></li>
+<li><a href="#test-plan">13. Test Plan</a></li>
+<li><a href="#open-items-resolve-during-execution-not-blocking-start">14. Open Items (resolve during execution, not blocking start)</a></li>
+<li><a href="#code-style-comments-logging-conventions">15. Code Style, Comments &amp; Logging Conventions</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="project_scope.md-image-forgery-detection-cnn-noise-fingerprint">PROJECT_SCOPE.md — Image Forgery Detection (CNN + Noise Fingerprint)</h1>
+<blockquote>
+<p>Deep Learning Class Project · Team of 2 · 4–6 weeks · Colab Free / Kaggle · TensorFlow / Keras · CASIA v2 Last updated: 2026-05-24 (R8 — roles &amp; responsibilities track split) Source brief (deprecated, over-scoped): <a href="DL%20Project%20Evaluation_Selection%20and%20Plan.md">DL Project Evaluation_Selection and Plan.md</a></p>
+</blockquote>
+<h2 id="intent">1. Intent</h2>
+<p>Build a working, hosted image-forgery-detection web app, backed by a <strong>dual-branch CNN</strong> that fuses:</p>
+<ul>
+<li>a <strong>spatial branch</strong> (ImageNet-pretrained ResNet50 over RGB pixels), and</li>
+<li>an <strong>ELA forensic branch</strong> (small CNN over Error Level Analysis residuals),</li>
+</ul>
+<p>trained and evaluated on <strong>CASIA v2</strong>, deployed as a <strong>HuggingFace Space</strong> that accepts an image upload and returns a label (authentic / forged), a confidence score, and a Grad-CAM attention overlay. A second Streamlit page presents the training-metrics dashboard (loss/AUC/PR curves, confusion matrices, summary table) for the M1/M2/M3 ablation.</p>
+<p>The project’s contribution is empirical: demonstrate, via a 3-way ablation, that the fused dual-branch model outperforms either branch alone on the same test split — i.e., that the noise-fingerprint signal carries information the spatial backbone misses.</p>
+<p>The project is <strong>not</strong> a production system. The source brief’s FastAPI/Neon/K8s scaffolding is explicitly excluded; the deployable artefact is a HuggingFace Space.</p>
+<h2 id="success-criteria">2. Success Criteria</h2>
+<h3 id="academic-deliverable">2.1 Academic (deliverable)</h3>
+<ul>
+<li>Working, publicly accessible <strong>HuggingFace Space</strong> demonstrating M3 (fused dual-branch) at a stable URL, with a <strong>Predict</strong> page and a <strong>Training Metrics</strong> page (multi-page Streamlit).</li>
+<li>App accepts a single JPG/PNG ≤ 10 MB upload and returns label, confidence, and Grad-CAM overlay within ≤ 3 s on the Space’s CPU runtime.</li>
+<li>3–4 curated sample images embedded as “try me” buttons in the Predict page.</li>
+<li>Training Metrics page renders per-model curves, ROC/PR, confusion matrix, and a summary table with bootstrap 95% CIs.</li>
+</ul>
+<h3 id="technical-measurable">2.2 Technical (measurable)</h3>
+<ul>
+<li><strong>M3 test AUC ≥ 0.90</strong> on the held-out CASIA v2 test split.</li>
+<li><strong>M3 test F1 ≥ 0.85</strong> (at the val-tuned threshold, applied frozen to test).</li>
+<li><strong>(M3 − M1) test AUC ≥ 0.03</strong> — the fused model must beat the spatial-only baseline by ≥ 3 AUC points to validate the dual-branch thesis.</li>
+<li>All three models (M1, M2, M3) evaluated on the identical, locked test split with the same seed.</li>
+<li><strong>Pytest suite green</strong> (<code>pytest tests/ -q</code>) before submission.</li>
+</ul>
+<h3 id="communication">2.3 Communication</h3>
+<ul>
+<li>Public GitHub repo with quickstart README, pinned <code>requirements.txt</code>, runnable inference command, and <code>pytest</code> command.</li>
+<li>Trained M3 weights hosted on HuggingFace Hub with a model card.</li>
+<li>Notebook <code>03_ablation_report.ipynb</code> rendering the M1/M2/M3 comparison table and confusion matrices.</li>
+</ul>
+<h2 id="constraints">3. Constraints</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Axis</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Timeline</td>
+<td>4–6 weeks from 2026-05-19</td>
+</tr>
+<tr class="even">
+<td>Effort</td>
+<td>~10 hrs/week per person, pair-programmed → ~10 hrs/week of throughput</td>
+</tr>
+<tr class="odd">
+<td>Team</td>
+<td>2 students, pair programming on every component</td>
+</tr>
+<tr class="even">
+<td>Compute</td>
+<td>Google Colab Free / Kaggle (T4 GPU, ~15 GB VRAM, session limits)</td>
+</tr>
+<tr class="odd">
+<td>Framework</td>
+<td>TensorFlow / Keras (Functional API)</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td>3.11</td>
+</tr>
+<tr class="odd">
+<td>TensorFlow</td>
+<td>2.17.x (Keras 3 default)</td>
+</tr>
+<tr class="even">
+<td>License (repo)</td>
+<td>MIT</td>
+</tr>
+<tr class="odd">
+<td>Formatter</td>
+<td><code>ruff format</code> (see §15)</td>
+</tr>
+<tr class="even">
+<td>Backbone</td>
+<td>ResNet50, ImageNet-pretrained</td>
+</tr>
+<tr class="odd">
+<td>Dataset</td>
+<td>CASIA v2.0 (≈ 12.6k images), Kaggle-hosted, research-use license</td>
+</tr>
+<tr class="even">
+<td>Demo host</td>
+<td>HuggingFace Spaces (Streamlit SDK, multi-page), free tier</td>
+</tr>
+<tr class="odd">
+<td>Code host</td>
+<td>Public GitHub repo</td>
+</tr>
+<tr class="even">
+<td>Weights host</td>
+<td>HuggingFace Hub</td>
+</tr>
+<tr class="odd">
+<td>Determinism</td>
+<td>seed = 42 everywhere; op determinism enabled</td>
+</tr>
+</tbody>
+</table>
+<h2 id="non-goals-explicit">4. Non-Goals (explicit)</h2>
+<p>These items appeared in the source brief or are common scope-creep traps. They are <strong>explicitly out of scope</strong> unless reinstated:</p>
+<ul>
+<li><strong>User-managed FastAPI gateway, Neon Postgres, Dockerfile, local Kubernetes</strong> — the source brief’s “MaaS” deployment scaffold. Replaced by HuggingFace Spaces. (Note: HF Spaces builds your app inside a managed Docker container under the hood — that managed build is allowed; we just don’t author or maintain a Dockerfile.)</li>
+<li><strong>XLA <code>jit_compile=True</code></strong> — fragile on Colab with dynamic preprocessing; marginal speedup at our scale.</li>
+<li><strong>Pixel-level localization / segmentation head</strong> — Grad-CAM visualization only, no trained mask output.</li>
+<li><strong>Multi-class forgery-type classification</strong> — binary detection only.</li>
+<li><strong>Cross-dataset evaluation</strong> (e.g., Coverage, IMD2020) — CASIA v2 only.</li>
+<li><strong>Forensic branches beyond ELA</strong> — no FFT/DCT branch, no SRM noise filters, no PRNU.</li>
+<li><strong>Backbones other than ResNet50</strong> — no EfficientNet/MobileNet ablations.</li>
+<li><strong>JPEG-quality sweep on ELA</strong> — not part of core ablations.</li>
+<li><strong>Real-time / video forgery detection</strong> — single-image only.</li>
+<li><strong>Robustness tests (JPEG/resize/noise)</strong> — STRETCH only; if buffer remains in Weeks 5–6.</li>
+<li><strong>Written report (PDF / IEEE format), slide deck, recorded video</strong> — class only requires a hosted demo.</li>
+<li><strong>From-scratch backbone (no pretrained weights)</strong> — class allows pretrained.</li>
+<li><strong>CI (GitHub Actions), pre-commit hooks</strong> — student-project scope omits these. Tests run locally (<code>pytest</code>) before pushing.</li>
+<li><strong>Test coverage &gt; 60% or unit tests on every helper</strong> — only the high-risk pure functions get tests; see §13.</li>
+</ul>
+<h2 id="technical-specification">5. Technical Specification</h2>
+<h3 id="task-formulation">5.1 Task formulation</h3>
+<ul>
+<li><strong>Input:</strong> single RGB image, geometry-normalized to 224 × 224 (see §5.2 for the exact recipe).</li>
+<li><strong>Output:</strong> <code>{ label: 'authentic' | 'forged', confidence: float ∈ [0,1], display: 'authentic' | 'forged' | 'uncertain' }</code> — the model outputs a binary sigmoid; the UI renders an “Uncertain” pill when <code>confidence</code> falls in the [0.45, 0.55] band. <strong>“Uncertain” is a UI display state, not a third model class.</strong> Plus a Grad-CAM heatmap (visualization only).</li>
+<li><strong>Loss:</strong> binary cross-entropy.</li>
+<li><strong>Class imbalance handling:</strong> Keras <code>class_weight=</code> argument with weights from <code>sklearn.utils.class_weight.compute_class_weight('balanced', ...)</code>. No oversampling, no focal loss.</li>
+<li><strong>Decision threshold:</strong> sweep thresholds 0.05–0.95 (step 0.01) on the validation set, pick the one maximizing F1, lock that value, apply frozen to the test set. Reported in the model card.</li>
+<li><strong>Confidence band UI:</strong> score ∈ [0.45, 0.55] → app shows an “Uncertain” pill (not a binary label).</li>
+</ul>
+<h3 id="dataset-casia-v2">5.2 Dataset (CASIA v2)</h3>
+<ul>
+<li><strong>Source:</strong> Kaggle dataset <code>divg07/casia-20-image-tampering-detection-dataset</code>. Download via <code>scripts/download_data.py</code> (uses <code>kaggle</code> CLI) into <code>data/raw/</code> (gitignored). Expected layout post-extract: <code>data/raw/CASIA2.0/Au/</code> (authentic JPGs) + <code>data/raw/CASIA2.0/Tp/</code> (tampered JPGs). Roughly 3.5 GB.</li>
+<li><strong>Composition:</strong> ~7,491 authentic + ~5,123 tampered (splicing + copy-move).</li>
+<li><strong>Split:</strong> 70 / 15 / 15 (train / val / test), grouped by <strong>first source ID</strong> parsed from filename (e.g., <code>arc20069</code> from <code>Tp_D_NRN_S_N_arc20069_arc20069_01010_0006.jpg</code>, or <code>ani00018</code> from authentic <code>Au_ani_00018.jpg</code>). All images sharing a first-source-ID stay in the same split. Stratified on the binary label at the group level. Split derived deterministically using <code>seed = 42</code> (the project-wide seed; see §3). <strong>Known limitation:</strong> a tampered image whose first source ID is unique but whose <em>second</em> source ID appears elsewhere can still leak. Accepted as known limitation; documented in <code>data/README.md</code>.</li>
+<li><strong>Known issues to document in <code>data/README.md</code>:</strong>
+<ul>
+<li>Filename-encoded source IDs can leak across splits if naive random-shuffled — must group by first source ID before splitting (above).</li>
+<li>Sporadic label noise reported in the literature (one famous “authentic” file is actually tampered). Spot-check on a small random sample (n=50) and document any corrections.</li>
+<li>Mixed source resolutions (240×160 up to 900×600). Handled by the resize-shortest-side + center-crop pipeline below.</li>
+</ul></li>
+<li><strong>Preprocessing pipeline (cached to disk before training):</strong>
+<ol type="1">
+<li><strong>Geometry:</strong> resize-shortest-side to 256, then center-crop to 224×224. <strong>No padding</strong> — avoids “pad detector” shortcut and aligns with ResNet50’s ImageNet preprocessing distribution.</li>
+<li><strong>ELA computation:</strong>
+<ul>
+<li>If input is not JPEG (PNG, TIF, BMP): encode in-memory to JPEG quality 95 and decode, then proceed (standardizes the starting compression state).</li>
+<li>Compute <code>ela = |img − jpeg_recompress(img, q=90)|</code>. <strong>No pre-save amplification factor</strong> — raw diff values (typically 0–20) preserved.</li>
+<li>Save as a 3-channel PNG alongside the RGB crop in <code>data/processed/</code>.</li>
+</ul></li>
+<li><strong>Demo viz only:</strong> at inference time, the displayed ELA panel multiplies by ×15 and clips to 255 for human readability — this is a viz-only transform, not applied to the model input.</li>
+</ol></li>
+<li><strong>Output layout (cached):</strong> <code>data/processed/rgb/&lt;basename&gt;.png</code> and <code>data/processed/ela/&lt;basename&gt;.png</code>, where <code>&lt;basename&gt;</code> is the original CASIA filename with extension stripped (e.g., <code>Au_ani_00018</code>, <code>Tp_D_NRN_S_N_arc20069_arc20069_01010_0006</code>). Two parallel subfolders make per-branch inspection easy and let <code>data.py</code> pair files by basename without subfolder logic. Both files are 224×224×3 PNG, uint8.</li>
+<li><strong>Normalization at training time:</strong>
+<ul>
+<li>RGB branch → ImageNet mean/std (because ResNet50 is pretrained).</li>
+<li>ELA branch → min-max [0, 1] per batch (because the ELA CNN is from scratch and ELA inputs are domain-specific).</li>
+</ul></li>
+</ul>
+<h3 id="model-architectures">5.3 Model architectures</h3>
+<ul>
+<li><strong>M1 — Spatial-only baseline.</strong>
+<ul>
+<li>Input: RGB (224×224×3).</li>
+<li>ResNet50 (<code>include_top=False</code>, ImageNet weights, <code>pooling='avg'</code>) → Dropout(0.3) → Dense(256, ReLU) → Dropout(0.3) → Dense(1, sigmoid).</li>
+</ul></li>
+<li><strong>M2 — ELA-only baseline.</strong>
+<ul>
+<li>Input: ELA (224×224×3).</li>
+<li>3 conv blocks (Conv2D 3×3 + BN + ReLU + MaxPool 2×2) with widths [32, 64, 128] → GlobalAvgPool → Dense(128, ReLU) → Dropout(0.3) → Dense(1, sigmoid).</li>
+</ul></li>
+<li><strong>M3 — Fused dual-branch (deployed model).</strong>
+<ul>
+<li>Two inputs: RGB and ELA.</li>
+<li>Spatial branch = ResNet50 architecture up to the 2048-d GAP output (no head).</li>
+<li>ELA branch = 3 conv blocks up to the 128-d GAP output (no head).</li>
+<li>Concatenate (2176-d) → Dense(256, ReLU) → Dropout(0.3) → Dense(1, sigmoid).</li>
+<li><strong>Initialization:</strong> M3 is trained from scratch independently of M1 and M2. Its ResNet50 loads fresh ImageNet weights (NOT a warm start from M1’s checkpoint); its ELA branch is randomly initialized (NOT from M2’s checkpoint); its fusion head is randomly initialized. This keeps the ablation interpretation clean: M3’s edge over M1/M2 is attributable to the FUSED ARCHITECTURE, not to re-combining trained knowledge. As a consequence, M1, M2, and M3 can train in any order, including in parallel sessions if Colab availability permits.</li>
+</ul></li>
+<li><strong>Functional API:</strong> <code>tf.keras.Model(inputs=[rgb_in, ela_in], outputs=score_out)</code>.</li>
+</ul>
+<h3 id="training-protocol">5.4 Training protocol</h3>
+<ul>
+<li><p><strong>Per-model schedule (10 epochs each):</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Epochs 1–3</th>
+<th>Epochs 4–10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1 (Spatial-only)</td>
+<td>ResNet50 frozen; only head trains; LR 1e-3</td>
+<td>ResNet50 <code>conv5_*</code> unfrozen + head; LR 1e-4 with cosine decay, <code>eta_min=1e-6</code>, <code>T_max = remaining_epochs * steps_per_epoch</code></td>
+</tr>
+<tr class="even">
+<td>M2 (ELA-only)</td>
+<td>All params trainable from epoch 1 (no freeze concept — nothing pretrained to gate); single cosine schedule across all 10 epochs: LR 1e-3 → <code>eta_min=1e-6</code></td>
+<td>(continues the single cosine schedule)</td>
+</tr>
+<tr class="odd">
+<td>M3 (Fused)</td>
+<td>ResNet50 frozen; ELA branch + fusion head trainable; LR 1e-3</td>
+<td>ResNet50 <code>conv5_*</code> unfrozen + ELA branch + fusion head; LR 1e-4 with cosine decay, <code>eta_min=1e-6</code></td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Layer freeze cutoff (M1, M3):</strong> unfreeze ResNet50 layers whose name starts with <code>conv5_block1_</code>, <code>conv5_block2_</code>, or <code>conv5_block3_</code> (the entire <code>conv5_*</code> residual stage). Earlier blocks remain frozen.</p></li>
+<li><p><strong>Optimizer:</strong> Adam (β₁=0.9, β₂=0.999), <strong>no weight decay</strong>.</p></li>
+<li><p><strong>Batch size:</strong> <strong>32</strong> for all three models with mixed precision. If a run OOMs at B=32, <code>train.py</code> catches <code>tf.errors.ResourceExhaustedError</code>, logs a WARNING, and retries at B=16. The actual batch size used is recorded in <code>run_log.csv</code> for that run.</p></li>
+<li><p><strong>Mixed precision:</strong> <code>tf.keras.mixed_precision.set_global_policy('mixed_float16')</code>. Loss scaled automatically.</p></li>
+<li><p><strong>Augmentation (training only):</strong> horizontal flip, ±5° rotation, mild brightness/contrast jitter.</p></li>
+<li><p><strong>NO JPEG augmentation, NO Gaussian-noise augmentation in training</strong> — both would scramble the ELA forensic signal. This is a critical decision; documented inline in <code>src/data.py</code>.</p></li>
+<li><p><strong>Callbacks:</strong> <code>ModelCheckpoint</code> writing per-epoch <code>.keras</code> files to <code>{--ckpt-dir}</code> (a <code>train.py</code> CLI flag; auto-default: <code>/content/drive/MyDrive/DL-Project/checkpoints/</code> if <code>/content/drive</code> is mounted, else <code>./checkpoints/</code>); <code>EarlyStopping(monitor='val_auc', patience=3, min_delta=0.005, restore_best_weights=True)</code>; <code>CSVLogger</code> writing <code>app/artefacts/{model}_history.csv</code>.</p></li>
+<li><p><strong>Determinism:</strong> <code>tf.keras.utils.set_random_seed(42)</code>, <code>tf.config.experimental.enable_op_determinism()</code> at script start.</p></li>
+<li><p><strong>Logging:</strong> every training script obtains a logger via <code>src/log_utils.get_logger(__name__)</code> and emits INFO-level lines for: run start (with full hyperparams), epoch start/end (loss + val_auc + val_f1 + epoch time), checkpoint saved (path), early-stop fired (reason), run end (total wall-clock). See §15 for format.</p></li>
+<li><p><strong>Per-model training-time estimate on T4:</strong> 25–35 min × 3 models ≈ 1.5 h end-to-end.</p></li>
+</ul>
+<h3 id="evaluation-protocol">5.5 Evaluation protocol</h3>
+<ul>
+<li><strong>Metrics on the locked test split:</strong> accuracy, precision, recall, F1, AUC-ROC, confusion matrix — reported for M1, M2, M3 side-by-side.</li>
+<li><strong>Test-set threshold:</strong> the val-tuned threshold from §5.1, applied frozen.</li>
+<li><strong>Bootstrap 95% confidence intervals</strong> (1000 resamples, sampled from test predictions) reported alongside point estimates for AUC and F1. ~30 lines in <code>src/eval.py</code>.</li>
+<li><strong>Reporting artefacts</strong> (all written by <code>src/eval.py</code> to <code>app/artefacts/</code>, then consumed by both <code>notebooks/03_ablation_report.ipynb</code> and the Training-Metrics Streamlit page).</li>
+</ul>
+<p><strong>Artefact schemas (locked R6):</strong></p>
+<ul>
+<li><code>{model}_history.csv</code> — written by Keras <code>CSVLogger</code>. Columns: <code>epoch, loss, val_loss, auc, val_auc, precision, val_precision, recall, val_recall</code>. We do not customize these.</li>
+<li><code>{model}_roc.json</code> — <code>{ "fpr": [float, ...], "tpr": [float, ...], "thresholds": [float, ...], "auc": float }</code>. Arrays are equal length and aligned by index.</li>
+<li><code>{model}_pr.json</code> — <code>{ "recall": [float, ...], "precision": [float, ...], "thresholds": [float, ...], "average_precision": float }</code>. Arrays equal length, aligned by index.</li>
+<li><code>{model}_confmat.json</code> — <code>{ "tn": int, "fp": int, "fn": int, "tp": int, "threshold": float }</code>. The <code>threshold</code> field records which decision threshold produced this matrix (the val-tuned threshold from §5.1).</li>
+<li><code>metrics_summary.csv</code> — one row per model. Columns: <code>model, seed, threshold, accuracy, accuracy_lo, accuracy_hi, precision, precision_lo, precision_hi, recall, recall_lo, recall_hi, f1, f1_lo, f1_hi, auc, auc_lo, auc_hi, training_time_sec</code>. <code>*_lo</code> and <code>*_hi</code> are bootstrap 95% CI bounds. AUC is threshold-independent; accuracy/precision/recall/F1 are computed at the locked threshold.</li>
+<li><strong>Test set is touched exactly once per model</strong>, at the end of training, after all hyperparameter decisions are locked against the validation set.</li>
+<li>Single-seed point estimates are a known limitation, disclosed in the model card.</li>
+<li><strong>Logging:</strong> <code>src/eval.py</code> logs (INFO) the loaded checkpoint, threshold used, per-metric values, and CI brackets. Errors (e.g., missing checkpoint) at ERROR level.</li>
+</ul>
+<h3 id="explainability">5.6 Explainability</h3>
+<ul>
+<li><strong>Grad-CAM on M3’s spatial-branch final conv block</strong> (ResNet50’s <code>conv5_block3_out</code>). Standard <code>tf.GradientTape</code> recipe (~40 lines in <code>src/viz.py</code>).</li>
+<li>App displays: original | ELA branch input (×15 amplified for viz) | Grad-CAM overlay, side-by-side.</li>
+<li><strong>Phrased carefully in the UI:</strong> “model attention heatmap” — <em>not</em> “tamper localization”, to avoid overclaiming what Grad-CAM provides.</li>
+<li><strong>Scope:</strong> Grad-CAM is generated only for <strong>M3</strong> (the deployed model) in the Page 1 demo. The ablation notebook <code>03_ablation_report.ipynb</code> MAY render a comparison Grad-CAM for M1 if time permits in Week 3 — optional, not required. M2 has no spatial Grad-CAM analog because its input is already a residual; a “forensic-CAM” for M2 is explicitly out of scope.</li>
+</ul>
+<h3 id="demo-app-multi-page-streamlit">5.7 Demo / app (multi-page Streamlit)</h3>
+<ul>
+<li><strong>Framework:</strong> Streamlit (locked R2). HF Space metadata: <code>sdk: streamlit</code>, <code>python_version: 3.11</code>. Multi-page via Streamlit’s <code>pages/</code> directory convention.</li>
+</ul>
+<h4 id="page-1-predict-appapp.py">Page 1 — Predict (<code>app/app.py</code>)</h4>
+<ul>
+<li>Upload zone (single image).</li>
+<li>“Run” button or auto-on-upload.</li>
+<li>Result: label + confidence bar + latency.</li>
+<li>Visualization: original | ELA (×15 viz amplification) | Grad-CAM overlay, side-by-side.</li>
+<li>“Try a sample” buttons: 3–4 curated CASIA test-set images (easy authentic, easy forged, hard forged with subtle splice).</li>
+<li>“About” expander: project summary, repo + model card links, limitations disclaimer.</li>
+<li><strong>Accepted formats:</strong> JPG, PNG only. Reject HEIC/TIFF/BMP/WebP with an explicit user-facing error message.</li>
+<li><strong>Max upload size:</strong> 10 MB.</li>
+<li><strong>Error handling:</strong> catch (a) non-image upload, (b) &gt; 10 MB, (c) decode failure, (d) megapixel count &gt; 50M. Show user-friendly message; never crash. All caught exceptions logged at WARNING level.</li>
+<li><strong>Uncertain band:</strong> score ∈ [0.45, 0.55] → “Uncertain” pill replacing the binary label.</li>
+<li><strong>Latency target:</strong> ≤ 3 s end-to-end on CPU for a 224×224 input.</li>
+<li><strong>Decompression-bomb defense:</strong> <code>PIL.Image.MAX_IMAGE_PIXELS = 50_000_000</code> is set at module-load time in <code>app/app.py</code>. Pillow’s default (~178M) is over-permissive; setting it lower makes the <code>&gt; 50M megapixel</code> check enforceable at decode time.</li>
+</ul>
+<h4 id="page-2-training-metrics-apppages2_training_metrics.py">Page 2 — Training Metrics (<code>app/pages/2_Training_Metrics.py</code>)</h4>
+<ul>
+<li>Model selector: M1 (spatial-only) / M2 (ELA-only) / M3 (fused).</li>
+<li>For the selected model, displays (in this order, top-to-bottom):
+<ol type="1">
+<li><strong>Run metadata card:</strong> seed, batch size, head-warmup LR, fine-tune LR, scheduled epochs, actual epochs (post early-stop), wall-clock time, checkpoint path.</li>
+<li><strong>Train vs val loss curve</strong> (per epoch).</li>
+<li><strong>Val metrics curves</strong> (per epoch): AUC, precision, recall, F1.</li>
+<li><strong>Confusion matrix</strong> on test (heatmap with counts + percentages).</li>
+<li><strong>ROC and PR curves</strong> (overlaid for the model, plus optionally a thin “best other model” reference line).</li>
+<li><strong>Summary metrics table</strong> (this model’s row of <code>metrics_summary.csv</code> with point + 95% CI columns).</li>
+</ol></li>
+<li>Data source: cached artefact files in <code>app/artefacts/</code> (CSVs and JSON), committed to the repo so the Space build picks them up. <strong>No live re-training inside the app.</strong></li>
+<li><strong>Run metadata source:</strong> the metadata card pulls from <code>run_log.csv</code> (matched on the <code>model</code> column, taking the latest row for that model).</li>
+<li><strong>Streamlit page ordering note:</strong> <code>app/app.py</code> is the implicit home page (Predict). Files in <code>app/pages/</code> are picked up automatically and ordered by filename prefix — <code>2_Training_Metrics.py</code> becomes “Page 2: Training Metrics” in the sidebar. No extra registration required.</li>
+<li>Plots: Plotly (interactive, free CPU-friendly). Falls back to matplotlib PNG if Plotly fails to render.</li>
+</ul>
+<h3 id="logging-conventions">5.8 Logging conventions</h3>
+<p>See §15 for the full convention. Summary: every script uses <code>src/log_utils.get_logger(__name__)</code>; INFO for milestones, DEBUG for shape/internals, WARNING for caught-and-handled errors, ERROR for unrecoverable; output to stdout + rotating file <code>logs/{script}_{timestamp}.log</code> (keep last 5).</p>
+<h3 id="overfit-underfit-playbook">5.9 Overfit / Underfit Playbook</h3>
+<p>This subsection consolidates the regularization controls already specified across §5.1–§5.4 and adds an explicit symptom→escalation decision tree. Intent: when training symptoms appear during Weeks 2–3, the team has a documented order of operations instead of ad-hoc tuning.</p>
+<p><strong>Baseline controls already in place (no action needed if training is healthy):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Lever</th>
+<th>Default</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dropout in heads</td>
+<td>0.3</td>
+<td>§5.3 (M1, M2, M3)</td>
+</tr>
+<tr class="even">
+<td>Augmentation</td>
+<td>hflip + ±5° rotation + brightness/contrast jitter</td>
+<td>§5.4</td>
+</tr>
+<tr class="odd">
+<td>EarlyStopping</td>
+<td>val_auc, patience=3, min_delta=0.005, restore_best</td>
+<td>§5.4</td>
+</tr>
+<tr class="even">
+<td>Backbone freeze (M1, M3)</td>
+<td>epochs 1–3</td>
+<td>§5.4</td>
+</tr>
+<tr class="odd">
+<td>LR schedule</td>
+<td>1e-3 head → 1e-4 fine-tune cosine, eta_min=1e-6</td>
+<td>§5.4</td>
+</tr>
+<tr class="even">
+<td>Class weights</td>
+<td>sklearn balanced</td>
+<td>§5.1</td>
+</tr>
+<tr class="odd">
+<td>Source-ID-grouped split</td>
+<td>70/15/15</td>
+<td>§5.2</td>
+</tr>
+<tr class="even">
+<td>Bootstrap 95% CIs</td>
+<td>1000 resamples on test</td>
+<td>§5.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagnosis — what to look for on Page 2 / in <code>{model}_history.csv</code>:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Probable cause</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>train_loss &lt;&lt; val_loss, val_auc plateaus or declines</td>
+<td><strong>Overfitting</strong></td>
+</tr>
+<tr class="even">
+<td>train_loss high and val_loss high; neither improves</td>
+<td><strong>Underfitting</strong></td>
+</tr>
+<tr class="odd">
+<td>val metrics oscillate epoch-to-epoch</td>
+<td>LR too high (or batch too small)</td>
+</tr>
+<tr class="even">
+<td>val_loss drops then climbs sharply at epoch 4</td>
+<td>Catastrophic forgetting from too-aggressive unfreeze LR</td>
+</tr>
+<tr class="odd">
+<td>val_auc improves but val_f1 doesn’t</td>
+<td>Threshold drift — revisit §5.1 threshold sweep timing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Escalation for OVERFITTING (apply ONE change per training run, in order):</strong></p>
+<ol type="1">
+<li>Bump head dropout <code>0.3 → 0.5</code> in <code>src/model.py</code>.</li>
+<li>Switch optimizer to <strong>AdamW with <code>weight_decay=1e-4</code></strong> (escape hatch — overrides §5.4 “no weight decay”).</li>
+<li>Add <strong>label smoothing</strong> to BCE: <code>tf.keras.losses.BinaryCrossentropy(label_smoothing=0.05)</code>.</li>
+<li>Add <code>tf.keras.layers.RandomTranslation(0.05)</code> to the augmentation pipeline. <strong>Still no JPEG / Gaussian-noise augmentation</strong> — that rule from §5.4 is permanent.</li>
+<li>Reduce fine-tune LR <code>1e-4 → 5e-5</code>.</li>
+<li>Reduce unfrozen scope — only <code>conv5_block3_*</code> instead of the full <code>conv5_*</code> stage.</li>
+</ol>
+<p><strong>Escalation for UNDERFITTING (apply ONE change per training run, in order):</strong></p>
+<ol type="1">
+<li>Unfreeze <code>conv4_block6_*</code> in addition to <code>conv5_*</code>.</li>
+<li>Raise head-warmup LR <code>1e-3 → 2e-3</code> for <strong>M2 only</strong> (M1/M3 use pretrained backbones; higher LR damages them).</li>
+<li>Extend total epochs <code>10 → 15</code> as a one-time exception (logged in <code>run_log.csv</code> and disclosed in the model card).</li>
+<li>Widen the fusion <code>Dense(256, ReLU) → Dense(512, ReLU)</code> in <strong>M3 only</strong>.</li>
+</ol>
+<p><strong>Escape hatches NOT on by default</strong> (each turns on only when its symptom triggers it): <code>AdamW(weight_decay=1e-4)</code>, <code>label_smoothing=0.05</code>, <code>dropout=0.5</code> (heads), <code>RandomTranslation(0.05)</code>.</p>
+<p><strong>Logging escape-hatch activations:</strong> <code>run_log.csv</code> is extended (see §12) with columns <code>dropout_used, weight_decay_used, label_smoothing_used, extra_aug_used</code> so every run is fully reproducible from the log.</p>
+<p><strong>Stop-escalating rule:</strong> if 3 escalation attempts don’t move M3’s val_auc by ≥ 0.01, fall back to R2 round 22’s existing escape hatch (“M3 only + cite literature” framing). Don’t burn the Week 4 demo budget chasing diminishing returns.</p>
+<h2 id="deliverables-artefacts">6. Deliverables &amp; Artefacts</h2>
+<p><strong>Namespace:</strong> a shared team account (GitHub org + HuggingFace org) will be created in Week 1 Day 1. The org name is TBD by the team and will be filled into the URLs below once created. All three URLs (repo, Space, model) use the same org name and identical project slugs.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Artefact</th>
+<th>Location</th>
+<th>Required?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Hosted demo app (multi-page)</td>
+<td><code>huggingface.co/spaces/&lt;team&gt;/image-forgery-detector</code></td>
+<td><strong>Required</strong> (the only formally graded deliverable)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>GitHub repo</td>
+<td><code>github.com/&lt;team&gt;/image-forgery-detection</code></td>
+<td>Required (supporting)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Trained M3 weights</td>
+<td><code>huggingface.co/&lt;team&gt;/image-forgery-detector</code></td>
+<td>Required (supporting)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>README quickstart</td>
+<td>repo root</td>
+<td>Required</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>requirements.txt</code> (pinned)</td>
+<td>repo root</td>
+<td>Required</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Ablation report notebook</td>
+<td><code>notebooks/03_ablation_report.ipynb</code></td>
+<td>Required</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Model card</td>
+<td>HF Hub model page</td>
+<td>Required</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Pytest suite (high-risk pure functions)</td>
+<td><code>tests/</code></td>
+<td>Required</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Training Metrics page artefacts</td>
+<td><code>app/artefacts/</code></td>
+<td>Required (consumed by Page 2)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Robustness study</td>
+<td><code>notebooks/04_robustness.ipynb</code></td>
+<td><strong>Stretch</strong> (Week 5–6 if buffer)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="repo-skeleton">Repo skeleton</h3>
+<pre><code>&lt;repo-root&gt;/
+  README.md
+  requirements.txt
+  .gitignore
+  LICENSE                       # MIT
+  MODEL_CARD.md                 # repo-resident copy of the HF Hub model card
+  pyproject.toml                # ruff config (line length, etc.)
+  run_log.csv                   # one row per training run; see §12
+  data/
+    README.md
+    raw/                        # gitignored; download_data.py target
+    processed/                  # gitignored; cached RGB + ELA crops
+  scripts/
+    download_data.py            # kaggle CLI wrapper
+  src/
+    __init__.py
+    log_utils.py                # get_logger(name); see §15
+    data.py                     # tf.data pipeline, first-source-ID split
+    ela.py                      # ELA preprocessing + cache
+    model.py                    # build_m1, build_m2, build_m3 Functional builders
+    train.py                    # CLI: --model {m1,m2,m3} --epochs N --seed 42 ...
+    infer.py                    # load checkpoint, predict on single image
+    viz.py                      # Grad-CAM
+    eval.py                     # confusion matrix + metrics + bootstrap CIs + artefact writer
+  tests/
+    __init__.py
+    test_split.py               # first-source-ID parsing, leakage-free assertion
+    test_ela.py                 # ELA shape/range, PNG resave path
+    test_geometry.py            # resize-shortest-side + center-crop correctness
+    test_threshold.py           # val-PR-curve max-F1 sweep
+    test_data_pipeline.py       # tf.data shapes match model input signatures
+    test_model_build.py         # M1/M2/M3 build + forward pass on dummy input
+    conftest.py                 # shared fixtures (tiny synthetic image, dummy ELA)
+  notebooks/
+    01_explore_casia.ipynb
+    02_train_all_three.ipynb
+    03_ablation_report.ipynb
+    04_robustness.ipynb         # stretch
+  app/
+    app.py                      # Page 1: Predict (Streamlit entry)
+    pages/
+      2_Training_Metrics.py     # Page 2: Training Metrics dashboard
+    samples/                    # 3-4 curated images
+    artefacts/                  # committed: history CSVs, ROC/PR/CM JSONs, summary
+      m1_history.csv
+      m2_history.csv
+      m3_history.csv
+      m1_roc.json
+      m1_pr.json
+      m1_confmat.json
+      ...                       # (same for m2, m3)
+      metrics_summary.csv
+  checkpoints/                  # gitignored; weights live on HF Hub
+  logs/                         # gitignored; rotating training/eval/app logs</code></pre>
+<h2 id="risks-mitigations">7. Risks &amp; Mitigations</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>CASIA v2 source-image leakage from naive split → inflated metrics</td>
+<td>High if not guarded</td>
+<td>High</td>
+<td>First-source-ID grouped split implemented in <code>src/data.py</code>; documented in <code>data/README.md</code>. <strong><code>tests/test_split.py</code> asserts</strong> no source ID appears in two splits.</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>M3 fails to beat M1 by ≥ 0.03 AUC</td>
+<td>Medium</td>
+<td>High (invalidates thesis)</td>
+<td>Escape hatches in §5.4 — widen fusion Dense, revisit augmentation that may be killing ELA signal, ultimately fall back to “M3 only + cite literature” framing if Week 4 still stuck.</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>Colab session disconnects mid-training, lost progress</td>
+<td>High</td>
+<td>Medium</td>
+<td>Per-epoch checkpoint to Drive; <code>restore_best_weights=True</code>; documented one-line resume command.</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>HuggingFace Space cold-start or outage on grading day</td>
+<td>Medium</td>
+<td>High (demo IS the deliverable)</td>
+<td>Pre-warm the Space 30 min before submission; keep screenshot of working app + GitHub repo with local-run README as backup evidence.</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>ELA preprocessing accidentally destroyed by JPEG augmentation</td>
+<td>Medium</td>
+<td>High</td>
+<td>No JPEG augmentation in training — enforced as a comment-marked rule in <code>src/data.py</code>. <code>tests/test_data_pipeline.py</code> snapshots the augmentation list and asserts no JPEG / GaussianNoise transforms.</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td>Pair-programming velocity below 10 hrs/week → timeline slips</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Drop ablations to “M3 only + cited baselines” by end of Week 3 if velocity is &lt; 7 hrs/week realized.</td>
+</tr>
+<tr class="odd">
+<td>R7</td>
+<td>Pinned dep version conflicts inside HF Space build</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Test the Space build with a hello-world Streamlit multi-page app in Week 1 Day 1 (before model integration), not Week 4.</td>
+</tr>
+<tr class="even">
+<td>R8</td>
+<td>Mixed precision causes training instability on small ELA branch</td>
+<td>Low</td>
+<td>Low</td>
+<td>Loss-scaled <code>mixed_float16</code> is well-behaved on ResNet50; if instability appears, fall back to fp32 (batch 16 still fits T4).</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td>Kaggle dataset removal (DMCA, mirror taken down)</td>
+<td>Low</td>
+<td>High</td>
+<td>Snapshot the full dataset to a shared Drive folder in Week 1 Day 1; document Drive path in <code>data/README.md</code> as the fallback.</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td>TF 2.17 / Keras 3 API drift breaks tutorial-based code paths</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Pin TF and run a smoke training in Week 1 Day 1; permitted fallback to TF 2.15 + Python 3.10.</td>
+</tr>
+<tr class="odd">
+<td>R11</td>
+<td>Training-Metrics page shows stale numbers because artefacts weren’t refreshed</td>
+<td>Medium</td>
+<td>Medium</td>
+<td><code>src/eval.py</code> overwrites <code>app/artefacts/</code> as its last step. Manual checklist T-MET in §13 verifies date stamps before submission.</td>
+</tr>
+<tr class="even">
+<td>R12</td>
+<td>Heavy comments rot when code changes</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Code review checkpoint end-of-Week-2 and end-of-Week-4 to delete stale comments. Pair-programming reduces this risk.</td>
+</tr>
+<tr class="odd">
+<td>R13</td>
+<td>M3 OOM on T4 with batch=32 mixed precision (dual-input + ResNet50 unfrozen)</td>
+<td>Low–Medium</td>
+<td>Low</td>
+<td><code>train.py</code> catches <code>tf.errors.ResourceExhaustedError</code> and retries at B=16; the actual batch size is recorded in <code>run_log.csv</code> and the model card. Won’t affect ablation interpretation as long as the same retry behavior applies symmetrically across M1/M2/M3 (and we record what happened).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-plan">8. Phase Plan</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Goal</th>
+<th>Definition of done</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Data + baseline + scaffolding</td>
+<td>CASIA v2 downloaded, first-source-ID split locked, ELA precomputed and cached. M1 (spatial-only) trains end-to-end, reports baseline AUC on validation. Repo skeleton (incl. <code>tests/</code>, <code>logs/</code>, <code>app/pages/</code>, <code>app/artefacts/</code>), pinned deps, hello-world multi-page HF Streamlit Space deployed. <strong><code>src/log_utils.py</code> working.</strong> <strong>First passing pytest test (split logic).</strong> <strong>Day 1 specifically:</strong> (a) create shared team GitHub + HF orgs, (b) snapshot dataset to Drive, (c) smoke-test TF 2.17 multi-input Functional API + <code>class_weight</code> on a 100-sample subset, (d) deploy hello-world multi-page Streamlit Space.</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Dual-branch + tests</td>
+<td>M2 (ELA-only) and M3 (fused) implemented and trained. M3 evaluated on validation. Grad-CAM working on M3. <strong>Pytest suite expanded to cover ELA, geometry, threshold, data pipeline, model build.</strong> End-of-week code review removes stale comments.</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Ablation + tuning + artefact writing</td>
+<td>All 3 models trained to acceptance metrics or escape-hatch fallback chosen. <code>03_ablation_report.ipynb</code> populated. Bootstrap CIs computed. <code>src/eval.py</code> writes <code>app/artefacts/*</code> for the Training Metrics page. M3 weights pushed to HF Hub.</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Demo (both pages)</td>
+<td>Streamlit Page 1 (Predict) built. Streamlit Page 2 (Training Metrics) built and reading from <code>app/artefacts/</code>. Sample images curated. HF Space updated to load real M3 weights. Latency profiled. About section written with limitations disclaimer. End-of-week code review removes stale comments.</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Polish + (optional) robustness</td>
+<td>README quickstart finalized, model card written, full pytest pass on clean clone. If buffer ≥ 8 hrs and core results locked, run robustness study (stretch).</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>Submission</td>
+<td>Pre-warm Space, take backup screenshots, sanity-check all links in README, walk the §13 acceptance checklist (incl. T-PYT, T-MET), submit demo URL.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="roles-responsibilities-track-split">8.1 Roles &amp; Responsibilities (track split)</h3>
+<p>R8 amends R1 round 13 (“pair programming on everything”). The project is now split into two parallel tracks; pair programming is reserved for the <strong>Day 1 joint kickoff</strong>, the <strong>end-of-Week-4 joint code review</strong>, and the <strong>Week 6 acceptance-checklist walk-through</strong>.</p>
+<p>The labels <em>Project Contributor 1</em> and <em>Project Contributor 2</em> are placeholders. The actual member-to-track assignment is recorded in the team’s shared notes, not in this scope document — swapping is a one-line change there.</p>
+<h4 id="tracks">Tracks</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Track</th>
+<th>Owner</th>
+<th>Headline scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Modeling &amp; Data</strong></td>
+<td>Project Contributor 1</td>
+<td>CASIA v2 ingest, ELA preprocessing, M1/M2/M3 architectures, training, Grad-CAM, weight publication</td>
+</tr>
+<tr class="even">
+<td><strong>Demo, Eval &amp; Polish</strong></td>
+<td>Project Contributor 2</td>
+<td>Evaluation + artefact writers, Streamlit app (both pages), HF Space deployment, sample curation, model card, README</td>
+</tr>
+</tbody>
+</table>
+<h4 id="file-ownership">File ownership</h4>
+<p><strong>Project Contributor 1 (Modeling &amp; Data):</strong></p>
+<ul>
+<li><code>scripts/download_data.py</code> — Kaggle CLI wrapper.</li>
+<li><code>src/data.py</code> — <code>tf.data</code> pipeline + first-source-ID grouped split (§5.2) + augmentation list (§5.4 — no JPEG / no Gaussian-noise).</li>
+<li><code>src/ela.py</code> — ELA preprocessing + non-JPEG re-encode + cache to <code>data/processed/ela/</code> (§5.2).</li>
+<li><code>src/model.py</code> — <code>build_m1</code>, <code>build_m2</code>, <code>build_m3</code> Functional builders (§5.3).</li>
+<li><code>src/train.py</code> — training CLI, freeze schedule, OOM fallback (B=32 → B=16), <code>class_weight=</code>, per-run <code>run_log.csv</code> row writer (§5.4).</li>
+<li><code>src/viz.py</code> — Grad-CAM on M3’s <code>conv5_block3_out</code> (§5.6).</li>
+<li><code>notebooks/01_explore_casia.ipynb</code> — dataset stats + split sanity-check.</li>
+<li><code>notebooks/02_train_all_three.ipynb</code> — Colab driver that runs <code>train.py</code> for M1, M2, M3 in sequence.</li>
+<li><code>tests/test_split.py</code>, <code>tests/test_ela.py</code>, <code>tests/test_geometry.py</code>, <code>tests/test_model_build.py</code> (§13.1).</li>
+<li><code>data/README.md</code> — dataset provenance + Drive fallback path + known issues.</li>
+<li>Publishing <code>m1_best.keras</code>, <code>m2_best.keras</code>, <code>m3_best.keras</code> to HuggingFace Hub at end of Week 3.</li>
+</ul>
+<p><strong>Project Contributor 2 (Demo, Eval &amp; Polish):</strong></p>
+<ul>
+<li><code>src/eval.py</code> — metrics, bootstrap 95% CIs (1000 resamples), val-PR-curve threshold sweep, artefact writers matching §5.5 schemas.</li>
+<li><code>src/infer.py</code> — load best checkpoint from HF Hub, single-image inference path used by Streamlit Page 1.</li>
+<li><code>app/app.py</code> — Streamlit Page 1 (Predict): upload zone, format/size guardrails, 3-panel viz (RGB | ELA | Grad-CAM), Uncertain band (§5.7).</li>
+<li><code>app/pages/2_Training_Metrics.py</code> — Streamlit Page 2: model selector + curves + ROC/PR + confusion matrix + summary table with CIs (§5.7).</li>
+<li><code>app/samples/</code> — 3–4 curated CASIA test-set images, curated POST-training per §13.3 U7.</li>
+<li><code>notebooks/03_ablation_report.ipynb</code> — M1/M2/M3 comparison with bootstrap CIs.</li>
+<li><code>notebooks/04_robustness.ipynb</code> — stretch only, Week 5 buffer (§5.5).</li>
+<li><code>tests/test_threshold.py</code>, <code>tests/test_data_pipeline.py</code>, <code>tests/conftest.py</code> (§13.1).</li>
+<li><code>README.md</code> — quickstart + install + 3-command inference + demo link.</li>
+<li><code>MODEL_CARD.md</code> + HF Hub model card — intended use, training data, metrics, limitations + ethics framing per §10.</li>
+<li>HF Space deployment configuration (<code>README.md</code> Space frontmatter, weight-pull at startup via <code>huggingface_hub.hf_hub_download</code>).</li>
+</ul>
+<p><strong>Pair-edited (coordinate before commit):</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Why both touch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/log_utils.py</code></td>
+<td>Contributor 1 writes Day 1; both reuse the same <code>get_logger</code> (§5.8, §15.7)</td>
+</tr>
+<tr class="even">
+<td><code>requirements.txt</code></td>
+<td>Contributor 1 pins TF/Keras/numpy/sklearn/PIL/kaggle; Contributor 2 adds streamlit/plotly/huggingface_hub</td>
+</tr>
+<tr class="odd">
+<td><code>pyproject.toml</code></td>
+<td><code>ruff format</code> config — Day 1 lock</td>
+</tr>
+<tr class="even">
+<td><code>.gitignore</code>, <code>LICENSE</code>, <code>src/__init__.py</code>, <code>tests/__init__.py</code></td>
+<td>Day 1 scaffolding</td>
+</tr>
+<tr class="odd">
+<td><code>run_log.csv</code></td>
+<td>Append-only — Contributor 1 writes via <code>train.py</code>; Contributor 2 reads on Page 2; never hand-edited</td>
+</tr>
+</tbody>
+</table>
+<h4 id="hand-off-milestones">Hand-off milestones</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>Hand-off</th>
+<th>Owners</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Day 1</strong> (joint kickoff)</td>
+<td>GitHub + HF Hub orgs created; CASIA snapshot copied to Drive; <code>requirements.txt</code> v0 locked; hello-world multi-page Streamlit Space deployed.</td>
+<td>Both</td>
+</tr>
+<tr class="even">
+<td><strong>End of Week 1</strong></td>
+<td>Contributor 1 → Contributor 2: M1 baseline trains end-to-end on Colab; <code>data/processed/</code> populated; first row written to <code>run_log.csv</code>.</td>
+<td>Contributor 1 hands; Contributor 2 verifies via <code>pytest tests/test_data_pipeline.py</code> on the new dataset.</td>
+</tr>
+<tr class="odd">
+<td><strong>End of Week 2</strong></td>
+<td>Contributor 1 → Contributor 2: M2 + M3 weights on Drive (not yet HF Hub); Contributor 2 starts wiring <code>app/app.py</code> against local <code>m3_best.keras</code>.</td>
+<td>Contributor 1 hands; Contributor 2 integrates.</td>
+</tr>
+<tr class="even">
+<td><strong>Mid Week 3</strong></td>
+<td><code>src/eval.py</code> interface frozen; artefact JSON/CSV schemas (§5.5) match what Page 2 expects.</td>
+<td>Contributor 2 confirms with a smoke render.</td>
+</tr>
+<tr class="odd">
+<td><strong>End of Week 3</strong></td>
+<td>Final M3 weights pushed to HF Hub; HF Space updated to pull from Hub at startup.</td>
+<td>Both</td>
+</tr>
+<tr class="even">
+<td><strong>End of Week 4</strong></td>
+<td>Both Streamlit pages live on the HF Space; <strong>joint code review</strong> to prune stale comments (R12 mitigation).</td>
+<td>Both</td>
+</tr>
+<tr class="odd">
+<td><strong>Week 5</strong></td>
+<td>Parallel: Contributor 1 finalizes ablation notebook + (optional) robustness study; Contributor 2 finalizes README + model card.</td>
+<td>Parallel</td>
+</tr>
+<tr class="even">
+<td><strong>Week 6</strong></td>
+<td><strong>Joint</strong> acceptance-checklist walk-through (§13.2 T1–T8, T-PYT, T-MET); submit demo URL.</td>
+<td>Both</td>
+</tr>
+</tbody>
+</table>
+<h4 id="conflict-avoidance-rules">Conflict-avoidance rules</h4>
+<ol type="1">
+<li><code>requirements.txt</code> and <code>pyproject.toml</code> are pair-edited. One commits at a time; the other pulls before touching.</li>
+<li><code>run_log.csv</code> is append-only — written by <code>src/train.py</code> only; never hand-edited.</li>
+<li><code>app/artefacts/*</code> files are written by <code>src/eval.py</code> only; never hand-edited (per R11 mitigation).</li>
+<li>Branch naming (per §12): Contributor 1 uses <code>feat/data-*</code>, <code>feat/model-*</code>, <code>feat/train-*</code>, <code>data/*</code>. Contributor 2 uses <code>app/*</code>, <code>feat/eval-*</code>, <code>feat/infer-*</code>, <code>docs/*</code>, <code>test/*</code>.</li>
+<li>Notebooks: Run-All before commit (per §12). If both touch the same notebook, the second to commit rebases.</li>
+<li>Daily 5-minute async standup in the shared Drive folder: “what I’m touching today, what I need from you.”</li>
+</ol>
+<h2 id="decision-log">9. Decision Log</h2>
+<p>Each numbered round below is one clarifying-interview Q&amp;A. Kept for traceability — if a downstream implementation decision feels surprising, the round that justified it is recorded here.</p>
+<h3 id="r1-initial-scoping-2026-05-19">R1 — Initial scoping (2026-05-19)</h3>
+<ol type="1">
+<li><strong>Deliverables.</strong> Working demo only.</li>
+<li><strong>Timeline.</strong> 4–6 weeks, ~10 hrs/week per person.</li>
+<li><strong>Compute.</strong> Google Colab Free / Kaggle T4.</li>
+<li><strong>Team.</strong> Group of 2.</li>
+<li><strong>Task.</strong> Binary detection + Grad-CAM visualization.</li>
+<li><strong>Dataset.</strong> CASIA v2 only.</li>
+<li><strong>Forensic feature.</strong> ELA only.</li>
+<li><strong>Backbone.</strong> ResNet50, ImageNet-pretrained.</li>
+<li><strong>Framework.</strong> TensorFlow / Keras.</li>
+<li><strong>Demo format.</strong> Hosted live web app only.</li>
+<li><strong>Ablation depth.</strong> Standard 3-way: M1, M2, M3.</li>
+<li><strong>Acceptance.</strong> M3 ≥ 0.90 AUC, F1 ≥ 0.85, (M3 − M1) AUC ≥ 0.03.</li>
+<li><strong>Roles.</strong> Pair programming on everything.</li>
+<li><strong>Code hosting.</strong> Public GitHub repo + HuggingFace Hub.</li>
+<li><strong>Robustness tests.</strong> Stretch goal.</li>
+<li><strong>Class restrictions.</strong> None additional.</li>
+</ol>
+<h3 id="r2-implementation-readiness-audit-2026-05-19">R2 — Implementation-readiness audit (2026-05-19)</h3>
+<ol start="17" type="1">
+<li><strong>Dataset source.</strong> Kaggle <code>divg07/casia-20-image-tampering-detection-dataset</code>.</li>
+<li><strong>Split algorithm.</strong> First-source-ID grouping.</li>
+<li><strong>Image geometry.</strong> Resize-shortest-side to 256, center-crop to 224.</li>
+<li><strong>ELA recipe.</strong> Raw diff (no amplification); PNG/TIF inputs resaved as JPEG q=95 first; demo amplifies ×15 for viz only.</li>
+<li><strong>Class imbalance.</strong> Keras <code>class_weight=</code> with sklearn balanced weights.</li>
+<li><strong>Threshold.</strong> Optimal threshold from val PR-curve at max-F1, applied frozen to test.</li>
+<li><strong>Demo framework.</strong> Streamlit.</li>
+<li><strong>Versions.</strong> Python 3.11 + TensorFlow 2.17.</li>
+<li><strong>Namespace.</strong> Shared team GitHub + HuggingFace org, name TBD in Week 1 Day 1.</li>
+<li><strong>Tier-2 defaults accepted:</strong> MIT, <code>conv5_block1_*</code> unfreeze, patience=3 min_delta=0.005, JPG+PNG only / 10 MB / Uncertain band [0.45, 0.55].</li>
+</ol>
+<h3 id="r3-student-grade-code-logging-comments-testing-metrics-ui-2026-05-19">R3 — Student-grade code, logging, comments, testing, metrics UI (2026-05-19)</h3>
+<ol start="27" type="1">
+<li><strong>Testing scope.</strong> Lightweight pytest unit tests covering high-risk pure functions (split, ELA, geometry, threshold, data pipeline shapes, model build). Plus expanded manual UI test scenarios in §13. No CI. <strong>“Unit tests” removed from Non-Goals; “CI” and “pre-commit hooks” stay non-goals.</strong></li>
+<li><strong>Logging.</strong> Python <code>logging</code> module via <code>src/log_utils.get_logger(__name__)</code>. INFO/DEBUG/WARNING/ERROR levels. Stdout + rotating file logs in <code>logs/</code>. Human-readable text format. See §15.</li>
+<li><strong>Comments.</strong> Heavy: Google-style docstrings on every function/class <strong>plus line-by-line inline comments</strong> explaining each non-trivial step. Forensic-specific decisions get explicit warning-style comments (e.g., “do NOT add JPEG augmentation”). End-of-Week-2 and end-of-Week-4 code review checkpoints remove stale comments (R12 mitigation).</li>
+<li><strong>Metrics UI.</strong> Streamlit multi-page app. New page <code>app/pages/2_Training_Metrics.py</code> with model selector (M1/M2/M3), training curves, ROC/PR, confusion matrix, summary table with bootstrap CIs, run metadata. Reads cached artefacts from <code>app/artefacts/</code> (committed to repo). No live retraining.</li>
+<li><strong>Code style.</strong> <code>ruff format</code> enforced; type hints on public function signatures; PEP-8 names; functions ≤ 50 lines, modules ≤ 300 lines; no metaprogramming beyond <code>@tf.function</code> / <code>@dataclass</code>; meaningful identifiers; named constants over magic numbers; prefer pure functions for testability. See §15.</li>
+</ol>
+<h3 id="r4-resolved-without-scope-amendment-2026-05-19">R4 — Resolved without scope amendment (2026-05-19)</h3>
+<p>Informational: user asked whether REST API exposure is in scope. <strong>Answer: no.</strong> §4 Non-Goal “FastAPI gateway…” remains in force. Streamlit (locked R2) has no REST surface. If REST is ever needed, switching to Gradio (auto-exposes <code>/api/predict</code>) is the cheapest fallback. No scope edit performed.</p>
+<h3 id="r5-resolved-without-scope-amendment-2026-05-19">R5 — Resolved without scope amendment (2026-05-19)</h3>
+<p>Informational: user asked the model save format. <strong>Answer: <code>.keras</code></strong> (TF/Keras 3 native zip archive), already locked in §5.4 and §12. Pickle deliberately avoided due to fragility across Python/TF versions. No scope edit performed.</p>
+<h3 id="r6-cross-section-consistency-audit-2026-05-19">R6 — Cross-section consistency audit (2026-05-19)</h3>
+<ol start="32" type="1">
+<li><strong>Cache layout.</strong> <code>data/processed/rgb/</code> + <code>data/processed/ela/</code> parallel subfolders; pair files by basename.</li>
+<li><strong>Per-model training schedule.</strong> M1/M3 freeze-then-unfreeze; M2 single-phase 10-epoch end-to-end with cosine decay across all 10 epochs.</li>
+<li><strong>Batch size.</strong> 32 for all three models with mixed precision; <code>train.py</code> catches OOM and retries at B=16. Actual batch recorded per run.</li>
+<li><strong>Artefact schemas locked.</strong> ROC/PR JSON include thresholds arrays; confmat JSON includes the threshold that produced it; <code>metrics_summary.csv</code> has bootstrap <code>_lo</code>/<code>_hi</code> columns per metric.</li>
+<li><strong>M3 initialization.</strong> Independent training from scratch: ImageNet ResNet50 + random ELA branch + random head. No warm-start from M1/M2 checkpoints. Enables parallel training across the three models.</li>
+<li><strong>Decorator allow-list.</strong> §15.8 extended to permit <code>@st.cache_data</code>, <code>@st.cache_resource</code>, <code>@functools.lru_cache</code>.</li>
+<li><strong>Tier-2 batch.</strong> “Uncertain” = UI-only rendering (not a model class); Docker non-goal clarified as user-managed only; Grad-CAM scope = M3 only with M1 optional; <code>--ckpt-dir</code> CLI flag for portable checkpoint location; <code>PIL.Image.MAX_IMAGE_PIXELS = 50_000_000</code> at app top; U7 sample test reframed to use post-training-curated samples.</li>
+</ol>
+<h3 id="r7-overfit-underfit-playbook-2026-05-19">R7 — Overfit / underfit playbook (2026-05-19)</h3>
+<ol start="39" type="1">
+<li><strong>Diagnostic playbook added (§5.9).</strong> Documents baseline controls already in place + an explicit symptom→escalation decision tree + four escape hatches (AdamW weight_decay=1e-4, label smoothing 0.05, dropout 0.5, RandomTranslation 0.05). Escape hatches do NOT change R2 baseline — they activate only on observed need and are logged per-run in <code>run_log.csv</code> via four new columns. Stop-escalating rule: if 3 attempts don’t move val_auc by ≥0.01, fall back to “M3 only + cite literature” per R2 round 22.</li>
+</ol>
+<h3 id="r8-roles-responsibilities-track-split-2026-05-24">R8 — Roles &amp; Responsibilities track split (2026-05-24)</h3>
+<ol start="40" type="1">
+<li><strong>Amends R1 round 13 (“pair programming on everything”).</strong> The project moves to a two-track split: <em>Project Contributor 1</em> owns the <strong>Modeling &amp; Data</strong> track (data ingest, ELA preprocessing, M1/M2/M3 architectures, training, Grad-CAM, weight publication, and the corresponding tests + notebooks 01–02). <em>Project Contributor 2</em> owns the <strong>Demo, Eval &amp; Polish</strong> track (evaluation + artefact writers, Streamlit Page 1 + Page 2, HF Space deployment, sample curation, model card, README, and the corresponding tests + notebooks 03–04). Pair programming is now reserved for the Day 1 joint kickoff, the end-of-Week-4 joint code review, and the Week 6 acceptance-checklist walk-through. Full file ownership, hand-off milestones, and conflict-avoidance rules are in §8.1. The labels “Contributor 1 / Contributor 2” are placeholders — the actual member-to-track assignment lives in the team’s shared notes (not in this scope document) so the split can be swapped without amending the scope.</li>
+</ol>
+<h2 id="ethics-responsible-use">10. Ethics &amp; Responsible Use</h2>
+<p>This is a research demonstration, not a forensic tool.</p>
+<ul>
+<li><strong>False positives carry real-world cost.</strong> A model labelling an authentic image as “forged” can damage reputations or be misused as evidence. The model card and the app’s About section state explicitly: <em>“Not for legal, journalistic, or evidentiary use. False positives are expected. Always seek expert manual analysis for high-stakes decisions.”</em></li>
+<li><strong>Trained on a single distribution.</strong> CASIA v2 forgeries are mostly simple splicing and copy-move at modest resolutions. Out-of-distribution inputs (high-resolution phone photos, AI-generated imagery, deepfake faces, screenshots) will produce unreliable predictions. The About section notes this.</li>
+<li><strong>No PII handling on the Space.</strong> Uploaded images are processed in memory and not retained or logged. The Space privacy notice states this.</li>
+</ul>
+<h2 id="data-governance">11. Data Governance</h2>
+<ul>
+<li><strong>Raw dataset location:</strong> shared Google Drive folder <code>DL-Project/CASIA2-raw/</code> (exact path TBD Week 1 Day 1). Mirrors the Kaggle source; primary fallback if Kaggle removes the mirror.</li>
+<li><strong>Access:</strong> both team members + course instructor only. Not redistributed publicly.</li>
+<li><strong>Retention:</strong> raw dataset deleted from Drive 30 days after class submission. Processed data similarly purged. Trained weights kept on HF Hub indefinitely.</li>
+<li><strong>License compliance:</strong> CASIA v2 is research-use; weights are derivative works and can be published. The model card cites the dataset and states the research-use license.</li>
+</ul>
+<h2 id="experiment-tracking-naming">12. Experiment Tracking &amp; Naming</h2>
+<ul>
+<li><strong>Experiment log:</strong> lightweight <code>run_log.csv</code> in repo root, one row per training run. Columns: <code>timestamp, model, seed, batch_size, lr_head, lr_finetune, epochs_actual, val_auc, val_f1, test_auc, test_f1, threshold, ckpt_path, dropout_used, weight_decay_used, label_smoothing_used, extra_aug_used</code>. The last four record any §5.9 playbook escape hatches activated for this run (baseline defaults: <code>0.3, 0.0, 0.0, none</code>). No W&amp;B / MLflow.</li>
+<li><strong>Checkpoint naming:</strong> <code>checkpoints/{model}_seed{N}_epoch{NN}_valauc{X.XXX}.keras</code> (e.g., <code>m3_seed42_epoch07_valauc0.927.keras</code>). Best epoch is copied to <code>m{1,2,3}_best.keras</code> for the app to load.</li>
+<li><strong>Artefact naming:</strong> see §5.5 — <code>{model}_history.csv</code>, <code>{model}_roc.json</code>, <code>{model}_pr.json</code>, <code>{model}_confmat.json</code>, <code>metrics_summary.csv</code>. All written to <code>app/artefacts/</code> and committed to the repo.</li>
+<li><strong>Git branch naming:</strong> <code>feat/&lt;topic&gt;</code>, <code>fix/&lt;topic&gt;</code>, <code>data/&lt;topic&gt;</code>, <code>app/&lt;topic&gt;</code>, <code>test/&lt;topic&gt;</code>. Main branch is <code>main</code>. Each PR self-merges (no review gate).</li>
+<li><strong>Notebook commit policy:</strong> always Run-All before commit so outputs are reproducible in the PR diff. Notebooks with stale outputs are not merged.</li>
+</ul>
+<h2 id="test-plan">13. Test Plan</h2>
+<h3 id="pytest-suite-tests">13.1 Pytest suite (<code>tests/</code>)</h3>
+<p>Run locally: <code>pytest tests/ -q</code>. Must be green before any submission push.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Covers</th>
+<th>Key assertions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>test_split.py</code></td>
+<td><code>src/data.py:parse_source_id</code>, <code>make_splits</code></td>
+<td>First-source-ID parses correctly for known CASIA filenames; no source ID appears in two splits; group-stratification preserves the binary-label ratio within ±2 percentage points per split.</td>
+</tr>
+<tr class="even">
+<td><code>test_ela.py</code></td>
+<td><code>src/ela.py:compute_ela</code></td>
+<td>Output shape is <code>(224, 224, 3)</code>, dtype uint8, value range [0, 255]; PNG/TIF inputs are resaved as JPEG before diff (smoke test: synthetic PNG → ELA is non-zero); raw diff used (max value typically &lt; 40 on test fixture, not saturated).</td>
+</tr>
+<tr class="odd">
+<td><code>test_geometry.py</code></td>
+<td><code>src/data.py:resize_and_center_crop</code></td>
+<td>Output is exactly 224×224×3; aspect ratio of pre-crop intermediate equals input aspect ratio; horizontal flip + crop are commutative within tolerance.</td>
+</tr>
+<tr class="even">
+<td><code>test_threshold.py</code></td>
+<td><code>src/eval.py:find_max_f1_threshold</code></td>
+<td>Returns a threshold in [0.05, 0.95]; F1 at returned threshold ≥ F1 at any uniform sample of 20 alternatives on a known-shape synthetic input.</td>
+</tr>
+<tr class="odd">
+<td><code>test_data_pipeline.py</code></td>
+<td><code>src/data.py:build_dataset</code></td>
+<td>Batch shapes match model expected inputs (<code>(B, 224, 224, 3)</code> × 2 for M3); augmentation pipeline does NOT contain any JPEG or Gaussian-noise op (string-snapshot the layer names).</td>
+</tr>
+<tr class="even">
+<td><code>test_model_build.py</code></td>
+<td><code>src/model.py:build_m1/m2/m3</code></td>
+<td>Each model builds without error; forward pass on a <code>(1, 224, 224, 3)</code> dummy returns shape <code>(1, 1)</code> and sigmoid range [0, 1]; M3 has exactly two input tensors and shared head dimensions match (2176 → 256 → 1).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fixtures (<code>conftest.py</code>):</strong> tiny synthetic RGB tensor, tiny synthetic ELA tensor, a CASIA-style filename list with both authentic and tampered examples covering known edge cases.</p>
+<h3 id="acceptance-test-checklist-manual-pre-submission">13.2 Acceptance test checklist (manual, pre-submission)</h3>
+<p>Operationalizes §2 Success Criteria. Each row is a manual verification step.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Criterion</th>
+<th>How to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>Demo URL is live and stable</td>
+<td>Open the Space URL from a logged-out browser; upload a sample; confirm result within 3 s. Repeat 5 minutes later.</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>M3 test AUC ≥ 0.90</td>
+<td>Re-run <code>python -m src.eval --model m3 --split test</code>; metric file reports ≥ 0.90.</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>M3 test F1 ≥ 0.85</td>
+<td>Same eval script reports F1 ≥ 0.85 at the locked threshold.</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td>(M3 − M1) test AUC ≥ 0.03</td>
+<td>Compare <code>metrics_summary.csv</code> rows for M1 and M3.</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td>Bootstrap CI brackets the M3 advantage</td>
+<td>CI lower bound on (M3 − M1) test AUC &gt; 0.</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td>Repo clones and infers in 3 commands</td>
+<td>Fresh clone → <code>pip install -r requirements.txt</code> → <code>python -m src.infer path/to/sample.jpg</code> returns a label.</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td>Model card present</td>
+<td>HF Hub model page renders the card without errors; sections present (intended use, training data, metrics, limitations).</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td>Ablation notebook runs end-to-end</td>
+<td><code>Run All</code> on <code>03_ablation_report.ipynb</code> completes without errors.</td>
+</tr>
+<tr class="odd">
+<td>T-PYT</td>
+<td>Pytest suite green</td>
+<td><code>pytest tests/ -q</code> exits 0 on a fresh clone.</td>
+</tr>
+<tr class="even">
+<td>T-MET</td>
+<td>Training Metrics page renders</td>
+<td>Visit Space Page 2 in logged-out browser. Switch model selector M1 → M2 → M3; each renders all six panels (metadata, loss curve, val curves, confmat, ROC/PR, summary table). Verify <code>metrics_summary.csv</code> mtime is from the latest eval run, not stale.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="manual-ui-demo-test-scenarios-page-1-predict">13.3 Manual UI / demo test scenarios (Page 1 — Predict)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Scenario</th>
+<th>Expected behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td>Upload valid 800×600 JPG</td>
+<td>Returns label + confidence + Grad-CAM; latency &lt; 3 s.</td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td>Upload valid PNG (no JPEG history)</td>
+<td>Pipeline resaves to JPEG q=95 internally; result returned normally.</td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td>Upload HEIC/TIFF/BMP/WebP</td>
+<td>Explicit error message: “Only JPG and PNG are supported.” App does not crash.</td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td>Upload 15 MB JPG (over limit)</td>
+<td>Explicit error: “File exceeds 10 MB limit.” App does not crash.</td>
+</tr>
+<tr class="odd">
+<td>U5</td>
+<td>Upload corrupt / zero-byte file</td>
+<td>Explicit error: “Could not decode image.” App does not crash. WARNING logged.</td>
+</tr>
+<tr class="even">
+<td>U6</td>
+<td>Upload decompression-bomb image (claims 100 megapixels)</td>
+<td>Explicit error: “Image too large to process.” App does not crash. WARNING logged.</td>
+</tr>
+<tr class="odd">
+<td>U7</td>
+<td>Click each “Try a sample” button</td>
+<td>Each sample loads and returns its CURATED expected label. (Samples are selected POST-training from CASIA’s test split, choosing images for which the deployed M3 model produces a stable, correct prediction at the locked threshold. Curation happens in Week 4 once M3 is final. This test verifies the app plumbing — upload → preprocess → model → display — not model quality.)</td>
+</tr>
+<tr class="even">
+<td>U8</td>
+<td>Edge-case confidence in [0.45, 0.55]</td>
+<td>UI shows the “Uncertain” pill, not a binary label.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-items-resolve-during-execution-not-blocking-start">14. Open Items (resolve during execution, not blocking start)</h2>
+<ul>
+<li>Team org name (GitHub + HF): TBD Day 1.</li>
+<li>Drive folder path for raw dataset snapshot: TBD Day 1.</li>
+<li>Exact deadline date within the 2026-06-16 → 2026-06-30 window: confirm with instructor before Week 1 ends.</li>
+<li>Stretch-goal robustness study scope (R1 round 15): only fires if Week 5 starts with ≥ 8 hrs slack.</li>
+<li>Submission channel — how the team hands the demo URL to the instructor (class portal, email, GitHub link in syllabus?): confirm with instructor by end of Week 1.</li>
+</ul>
+<h2 id="code-style-comments-logging-conventions">15. Code Style, Comments &amp; Logging Conventions</h2>
+<p>These conventions apply to <strong>all Python code</strong> in this project (<code>src/</code>, <code>tests/</code>, <code>app/</code>, <code>scripts/</code>). Notebooks follow the same conventions where practical (docstrings on top, comments per cell).</p>
+<h3 id="formatting">15.1 Formatting</h3>
+<ul>
+<li><strong>Formatter:</strong> <code>ruff format</code> (configured in <code>pyproject.toml</code>, default 88-char line length).</li>
+<li><strong>Linter:</strong> <code>ruff check</code> with default rules. Run before every push: <code>ruff check src/ tests/ app/ &amp;&amp; ruff format src/ tests/ app/</code>.</li>
+<li><strong>Encoding &amp; line endings:</strong> UTF-8, LF line endings. <code>.gitattributes</code> enforces.</li>
+</ul>
+<h3 id="naming">15.2 Naming</h3>
+<ul>
+<li><code>snake_case</code> for functions, variables, modules.</li>
+<li><code>PascalCase</code> for classes (e.g., <code>DualBranchModel</code>).</li>
+<li><code>UPPER_CASE</code> for module-level constants.</li>
+<li>Identifiers must be meaningful. No <code>x</code>, <code>y</code>, <code>tmp</code>, <code>data</code> (without context). Loop counters <code>i, j, k</code> are OK in narrow scopes.</li>
+<li>Named constants over magic numbers: <code>IMAGE_SIZE = 224</code>, <code>ELA_QUALITY = 90</code>, <code>UNCERTAIN_LOW = 0.45</code>, <code>UNCERTAIN_HIGH = 0.55</code>, <code>BATCH_SIZE = 32</code>, <code>OOM_FALLBACK_BATCH = 16</code>, <code>MAX_IMAGE_PIXELS = 50_000_000</code>, <code>MAX_UPLOAD_MB = 10</code>, <code>SEED = 42</code>.</li>
+</ul>
+<h3 id="function-and-module-size">15.3 Function and module size</h3>
+<ul>
+<li>Functions ≤ 50 lines (excluding docstring). If longer, split or refactor.</li>
+<li>Modules ≤ 300 lines. If longer, split into sub-modules.</li>
+<li>Prefer pure functions where possible — they are far easier to unit-test.</li>
+</ul>
+<h3 id="type-hints">15.4 Type hints</h3>
+<ul>
+<li>All <strong>public</strong> function/class signatures (anything imported by another module) must have type hints on parameters and return.</li>
+<li>Internal helpers may omit type hints if the types are obvious from context.</li>
+<li>Use <code>from __future__ import annotations</code> at the top of every file to defer evaluation.</li>
+</ul>
+<h3 id="docstrings">15.5 Docstrings</h3>
+<ul>
+<li><p>Every public function, class, and module gets a <strong>Google-style</strong> docstring.</p></li>
+<li><p>Required sections for functions: short summary, <code>Args:</code>, <code>Returns:</code>. Add <code>Raises:</code> when applicable.</p></li>
+<li><p>Example:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_source_id(filename: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Extract the first source ID from a CASIA v2 filename.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Used by data.py to group images by source content, preventing</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">    train/test leakage from near-duplicate authentic/tampered pairs.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">        filename: e.g. &#39;Tp_D_NRN_S_N_arc20069_arc20069_01010_0006.jpg&#39;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">                  or &#39;Au_ani_00018.jpg&#39;.</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">        The first source ID like &#39;arc20069&#39; or &#39;ani&#39;, or the literal</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">        string &#39;unknown&#39; if the filename cannot be parsed.</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">    Raises:</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">        ValueError: if `filename` is empty.</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span></code></pre></div></li>
+</ul>
+<h3 id="inline-comments">15.6 Inline comments</h3>
+<ul>
+<li><p>Comments at the <strong>start of each logical block</strong> (~5–10 lines) explaining WHY this block exists.</p></li>
+<li><p>Comments may explain WHAT a non-obvious line does (e.g., bitwise tricks, broadcasting tricks, framework-specific quirks).</p></li>
+<li><p><strong>Forensic-specific decisions get explicit warning-style comments</strong>, e.g.:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- </span><span class="al">WARNING</span><span class="co">: do NOT add JPEG or Gaussian-noise augmentation here. ---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Both destroy the ELA forensic signal we rely on. See PROJECT_SCOPE.md §5.4.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>augment <span class="op">=</span> tf.keras.Sequential([</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    tf.keras.layers.RandomFlip(<span class="st">&quot;horizontal&quot;</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    tf.keras.layers.RandomRotation(<span class="fl">0.014</span>),     <span class="co"># ±5° (rad: 5/360 * 2π ≈ 0.087, /6 ≈ 0.014)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    tf.keras.layers.RandomBrightness(<span class="fl">0.1</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    tf.keras.layers.RandomContrast(<span class="fl">0.1</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div></li>
+<li><p>Stale comments are deleted at the <strong>end-of-Week-2</strong> and <strong>end-of-Week-4</strong> code review checkpoints (R12).</p></li>
+</ul>
+<h3 id="logging">15.7 Logging</h3>
+<p><code>src/log_utils.py</code> exposes a single function:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_logger(name: <span class="bu">str</span>, level: <span class="bu">int</span> <span class="op">=</span> logging.INFO) <span class="op">-&gt;</span> logging.Logger:</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Return a logger writing to stdout + rotating file under logs/.&quot;&quot;&quot;</span></span></code></pre></div>
+<p>Every module starts with:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src.log_utils <span class="im">import</span> get_logger</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>logger <span class="op">=</span> get_logger(<span class="va">__name__</span>)</span></code></pre></div>
+<p><strong>Levels:</strong> - <code>DEBUG</code> — shapes, batch indices, per-batch ELA min/max, tensorflow graph internals. Off by default; enable via <code>--log-level DEBUG</code> CLI flag. - <code>INFO</code> — milestones: script start (with hyperparams), epoch start/end (loss + val_auc + val_f1 + duration), checkpoint saved, eval start/end (per-metric values + CI brackets), HF Space request handled. - <code>WARNING</code> — caught-and-handled exceptions (bad upload, decode error, missing optional file). - <code>ERROR</code> — unrecoverable: missing required file, model build failure, OOM, dataset not downloaded.</p>
+<p><strong>Format:</strong> <code>%(asctime)s  %(levelname)-7s  %(name)s  %(message)s</code> (e.g., <code>2026-05-19 14:32:01  INFO     src.train  Epoch 4/10 | train_loss=0.412 | val_auc=0.872 | dur=183s</code>).</p>
+<p><strong>Destinations:</strong> stdout (color-coded if isatty) + <code>logs/{script}_{YYYYMMDD_HHMMSS}.log</code> (rotating, keep last 5). The <code>logs/</code> directory is gitignored.</p>
+<p><strong>Boilerplate:</strong> the same <code>get_logger</code> is reused in the Streamlit app — Page 1 logs requests, Page 2 logs which model was selected and any artefact-load errors.</p>
+<h3 id="banned-patterns-student-grade-discipline">15.8 Banned patterns (student-grade discipline)</h3>
+<ul>
+<li>No <code>from module import *</code>.</li>
+<li>No metaclasses, monkey-patching, or <code>globals()</code> manipulation.</li>
+<li>No decorators beyond <code>@tf.function</code>, <code>@dataclass</code>, <code>@pytest.fixture</code>, <code>@staticmethod</code>, <code>@classmethod</code>, <code>@property</code>, <code>@st.cache_data</code>, <code>@st.cache_resource</code>, <code>@functools.lru_cache</code>.</li>
+<li>No lambdas longer than one line.</li>
+<li>No silent <code>try/except</code> — every caught exception must log at WARNING or ERROR with the message.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Amendment protocol.</strong> Living document. Any change to §3 (Constraints), §4 (Non-Goals), §2 (Success Criteria), or §10–§15 requires explicit team agreement and a new dated entry appended to §9 (Decision Log). New rounds are numbered sequentially.</p>
+</blockquote>
+</body>
+</html>
